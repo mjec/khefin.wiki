@@ -10,7 +10,7 @@ So you want to have a second factor protecting your disk encryption key. Cool! I
 
 5. Run `sudo cryptsetup -v luksAddKey /dev/your-encrypted-device /tmp/keyfile` to add that secret key.
 
-6. Run `shred /tmp/keyfile && rm /tmp/keyfile` to get rid of the secret.
+6. Run `shred -u /tmp/keyfile` to get rid of the secret.
 
 7. Repeat steps 3 - 6 with your secondary device, changing filenames as appropriate.
 
