@@ -1,4 +1,4 @@
-Thank you for your interest in contributing to `fido2-hmac-secret`!
+Thank you for your interest in contributing to `khefin`!
 
 Contributions are extremely welcome, including suggestions for adding portability and improving code quality.
 
@@ -30,6 +30,6 @@ This is a checklist for getting your pull request merged:
 
 - [ ] `README.md` is updated (if required)
 
-- [ ] `src/help.c`, `docs/bash-completion.m4` and `docs/manpage.m4` are updated (if required)
+- [ ] `src/help.c`, `scripts/bash-completion.m4` and man pages are updated (if required)
 
 - [ ] You accept that your contributions will be _irrevocably_ released under the license specified in `LICENSE`
