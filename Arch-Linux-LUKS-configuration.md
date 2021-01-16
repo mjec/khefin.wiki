@@ -16,7 +16,7 @@ So you want to have a second factor protecting your disk encryption key. Cool! I
 
 8. In `/etc/mkinitcpio.conf`:
     * add `khefin` to `HOOKS`, noting that this **must** be before `encrypt` and after `udev`; and
-    * optionally, set `keyfiles_source_dir` to the directory containing your keyfiles (this defaults to `keyfiles_source_dir=/boot/keyfiles`) 
+    * optionally, set `keyfiles_source_dir` to the directory containing your keyfiles (this defaults to `keyfiles_source_dir=/boot/keyfiles`). 
 
 9. Run `mkinitcpio -c /etc/mkinitcpio.conf -g /tmp/initcpio` to make sure your initcpio was can be generated successfully. Run `lsinitcpio /tmp/initcpio` and make sure that your keyfiles, `khefin` and `libfido2` are included.
 
