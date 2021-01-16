@@ -14,11 +14,13 @@ So you want to have a second factor protecting your disk encryption key. Cool! I
 
 7. Copy the files created in steps 3 and 4 to `/boot/keyfiles`, or some other static location. They need to be in their own directory. I'd recommend changing their owner to root, and setting permissions to 400.
 
-8. In `/etc/mkinitcpio.conf`, add `khefin` to `HOOKS`; noting that this **must** be before `encrypt` and after `udev`.
+8. In `/etc/mkinitcpio.conf`:
+    * add `khefin` to `HOOKS`, noting that this **must** be before `encrypt` and after `udev`; and
+    * optionally, set `keyfiles_source_dir` to the directory containing your keyfiles (this defaults to `keyfiles_source_dir=/boot/keyfiles`) 
 
-9. Run `keyfiles_source_dir=/boot/keyfiles mkinitcpio -c /etc/mkinitcpio.conf -g /tmp/initcpio` (changing the value of `keyfiles_source_dir` if required) to make sure your initcpio was can be generated successfully. Run `lsinitcpio /tmp/initcpio` and make sure that your keyfiles, `khefin` and `libfido2` are included.
+9. Run `mkinitcpio -c /etc/mkinitcpio.conf -g /tmp/initcpio` to make sure your initcpio was can be generated successfully. Run `lsinitcpio /tmp/initcpio` and make sure that your keyfiles, `khefin` and `libfido2` are included.
 
-10. Run `sudo keyfiles_source_dir=/boot/keyfiles mkinitcpio -P` to regenerate your initcpio.
+10. Run `sudo mkinitcpio -P` to regenerate your initcpio.
 
 That's it!
 
